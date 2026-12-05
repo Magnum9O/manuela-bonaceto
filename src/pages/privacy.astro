@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title={`Privacy · ${site.nome}`}>
+  <main class="mx-auto max-w-2xl px-4 py-20 sm:px-6">
+    <a href="/" class="text-sm text-accent-dark">← Torna al sito</a>
+    <h1 class="display mt-6 text-5xl">Privacy</h1>
+    <div class="mt-8 space-y-4 leading-relaxed text-ink/80">
+      <p>Titolare del trattamento: {site.nome}, P.IVA {site.legale.piva}.</p>
+      <p>
+        Questo sito non usa cookie di profilazione né strumenti di analisi, e non raccoglie dati tramite moduli.
+        I font sono serviti direttamente dal sito, senza servizi esterni.
+      </p>
+      <p>
+        I link verso WhatsApp, Instagram ed email aprono servizi di terze parti, soggetti alle rispettive
+        informative privacy.
+      </p>
+      <p>Per qualsiasi richiesta: {site.contatti.email}.</p>
+    </div>
+  </main>
+</Base>

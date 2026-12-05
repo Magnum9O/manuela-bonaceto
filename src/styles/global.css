@@ -1,0 +1,31 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource/anton';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Anton', 'Impact', sans-serif;
+
+  --color-ink: #141414;
+  --color-ink-soft: #2a2a2a;
+  --color-paper: #f5f1ea;
+  --color-sand: #e8e0d3;
+  --color-accent: #ff5a1f;
+  --color-accent-dark: #d9440f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+
+.display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+}
