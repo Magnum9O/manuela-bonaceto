@@ -1,0 +1,275 @@
+---
+// MOCK C — «Energia». Scuro e sportivo: lettere che si allargano verso il cursore (font variabile),
+// foto duotone con faro che segue il mouse, grana, pilastri a fisarmonica, percorso a scroll orizzontale.
+import '@fontsource-variable/archivo/wdth.css';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site, link } from '../data/site';
+import chiSono from '../assets/chi-sono.jpg';
+import forza from '../assets/forza.jpg';
+import interval from '../assets/interval.jpg';
+import coach from '../assets/coach.jpg';
+import gravidanza from '../assets/gravidanza.jpg';
+
+const fotoPilastri = [forza, interval, coach, gravidanza];
+const voci = [
+  ...site.pilastri.lista.map((p) => ({ nome: p.nome, breve: p.breve, punti: p.punti.length ? p.punti : [{ etichetta: p.sottotitolo, testo: p.testo }] })),
+  { nome: 'Gravidanza', breve: site.gravidanza.testo, punti: site.gravidanza.punti },
+];
+const parola = 'FORZA'.split('');
+---
+
+<Base title="Mock C · Energia">
+  <div class="ene">
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-top">
+        <span>Manuela Bonaceto</span>
+        <span>Coach CrossFit · Atleta · Mamma</span>
+      </div>
+      <p class="pre">Pronta a costruire la tua</p>
+      <h1 class="vf" aria-label="Forza">
+        {parola.map((c) => <span aria-hidden="true">{c}</span>)}<span class="q" aria-hidden="true">?</span>
+      </h1>
+      <div class="hero-row">
+        <div class="spot">
+          <Image src={chiSono} alt={site.nome} widths={[500, 800]} sizes="(min-width: 900px) 420px, 90vw" loading="eager" />
+          <div class="duo"></div>
+          <div class="light"></div>
+        </div>
+        <div class="hero-txt">
+          <p>{site.hero.sottotitolo}</p>
+          <a href={link.instagram} target="_blank" rel="noopener" class="btn">
+            <span class="btn-label">Scrivimi</span><span class="btn-arrow">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAT -->
+    <section class="stats">
+      <div><b data-count="100">0</b><span>% impegno, ogni giorno</span></div>
+      <div><b>03</b><span>pilastri di allenamento</span></div>
+      <div><b>04</b><span>tappe di percorso</span></div>
+      <div><b>01</b><span>obiettivo: stare bene</span></div>
+    </section>
+
+    <!-- PILASTRI a fisarmonica -->
+    <section class="acc-wrap">
+      <h2 class="up">Come lavoriamo<br /><span class="outline">insieme</span></h2>
+      <div class="acc">
+        {
+          voci.map((v, i) => (
+            <article class={`panel ${i === 0 ? 'open' : ''}`} tabindex="0">
+              <Image src={fotoPilastri[i]} alt="" widths={[500, 800]} sizes="(min-width: 900px) 50vw, 100vw" />
+              <div class="shade" />
+              <span class="vlabel">0{i + 1} — {v.nome}</span>
+              <div class="pbody">
+                <h3>{v.nome}</h3>
+                <p>{v.breve}</p>
+                <ul>{v.punti.map((x) => <li><b>{x.etichetta}</b> {x.testo}</li>)}</ul>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- PERCORSO: scroll orizzontale -->
+    <section class="hs" style={`--n:${site.percorso.tappe.length}`}>
+      <div class="hs-sticky">
+        <h2 class="hs-title">Il percorso <span class="outline">in 4 tappe</span></h2>
+        <div class="hs-track">
+          {
+            site.percorso.tappe.map((t, i) => (
+              <article class="step">
+                <span class="big">0{i + 1}</span>
+                <p class="fase">{t.fase}</p>
+                <h3>{t.titolo}</h3>
+                <p>{t.testo}</p>
+              </article>
+            ))
+          }
+        </div>
+        <div class="hs-bar"><div></div></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <p class="pre">{site.mantra.testo}</p>
+      <a href={link.instagram} target="_blank" rel="noopener" class="cta-link">
+        <span>Inizia ora</span><span>@{site.contatti.instagram}</span>
+      </a>
+    </section>
+  </div>
+</Base>
+
+<style is:global>
+  .ene { --bg: #120f18; --fg: #f4eef6; --hot: #ff4f8b; --lav: #b8a9ff; background: var(--bg); color: var(--fg); overflow-x: clip; font-family: 'Archivo Variable', system-ui, sans-serif; position: relative; }
+  .ene .grain { position: fixed; inset: -50%; z-index: 50; pointer-events: none; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); animation: grain 1s steps(4) infinite; }
+  @keyframes grain { 25% { transform: translate(-3%, 2%) } 50% { transform: translate(2%, -3%) } 75% { transform: translate(-2%, -1%) } }
+  .ene .outline { color: transparent; -webkit-text-stroke: 1.5px var(--fg); }
+
+  /* HERO */
+  .ene .hero { min-height: 100svh; padding: 1.25rem clamp(1rem, 4vw, 3rem) 4rem; display: flex; flex-direction: column; }
+  .ene .hero-top { display: flex; justify-content: space-between; gap: 1rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .15em; opacity: .7; }
+  .ene .pre { margin-top: auto; padding-top: 4rem; font-size: clamp(1rem, 2vw, 1.4rem); text-transform: uppercase; letter-spacing: .2em; color: var(--hot); font-stretch: 125%; font-weight: 600; }
+  .ene .vf { display: flex; font-size: clamp(5rem, 22vw, 20rem); line-height: .8; letter-spacing: -.02em; margin: .5rem 0 0 -.05em; user-select: none; }
+  .ene .vf span { display: inline-block; font-weight: var(--w, 800); font-stretch: var(--s, 100%); transition: font-weight .25s ease-out, font-stretch .25s ease-out, color .3s; }
+  .ene .vf .q { color: var(--hot); }
+  .ene .vf span { animation: drop .9s cubic-bezier(.2,.8,.2,1) both; }
+  .ene .vf span:nth-child(2) { animation-delay: .06s } .ene .vf span:nth-child(3) { animation-delay: .12s } .ene .vf span:nth-child(4) { animation-delay: .18s } .ene .vf span:nth-child(5) { animation-delay: .24s } .ene .vf span:nth-child(6) { animation-delay: .3s }
+  @keyframes drop { from { transform: translateY(-40%) skewY(8deg); opacity: 0 } }
+
+  .ene .hero-row { display: grid; gap: 2rem; margin-top: 2.5rem; align-items: end; }
+  @media (min-width: 900px) { .ene .hero-row { grid-template-columns: 420px 1fr; gap: 4rem } }
+  .ene .spot { position: relative; aspect-ratio: 1; overflow: hidden; border-radius: 4px; cursor: crosshair; }
+  .ene .spot img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); }
+  .ene .duo { position: absolute; inset: 0; background: linear-gradient(135deg, #ff4f8b, #4b2a8f); mix-blend-mode: multiply; }
+  .ene .light { position: absolute; inset: 0; background: radial-gradient(circle 140px at var(--x, 60%) var(--y, 35%), #fff8 0%, transparent 70%); mix-blend-mode: overlay; transition: background .05s; }
+  .ene .hero-txt p { font-size: clamp(1.1rem, 2vw, 1.5rem); max-width: 30rem; line-height: 1.35; opacity: .85; }
+  .ene .btn { margin-top: 2rem; display: inline-flex; align-items: center; gap: 1rem; padding: .5rem .5rem .5rem 1.75rem; border-radius: 999px; background: var(--fg); color: var(--bg); font-weight: 700; font-size: 1.15rem; font-stretch: 112%; }
+  .ene .btn-arrow { width: 3rem; height: 3rem; border-radius: 50%; background: var(--hot); color: #fff; display: grid; place-items: center; transition: transform .4s cubic-bezier(.2,.8,.2,1); }
+  .ene .btn:hover .btn-arrow { transform: rotate(45deg) scale(1.1); }
+
+  /* STATS */
+  .ene .stats { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid #ffffff22; border-bottom: 1px solid #ffffff22; }
+  @media (min-width: 900px) { .ene .stats { grid-template-columns: repeat(4, 1fr) } }
+  .ene .stats div { padding: 2rem clamp(1rem, 3vw, 2.5rem); border-right: 1px solid #ffffff22; }
+  .ene .stats b { display: block; font-size: clamp(3rem, 7vw, 5.5rem); font-weight: 800; font-stretch: 62%; line-height: 1; color: var(--lav); font-variant-numeric: tabular-nums; }
+  .ene .stats span { font-size: .85rem; text-transform: uppercase; letter-spacing: .1em; opacity: .7; }
+
+  /* ACCORDION */
+  .ene .acc-wrap { padding: 7rem clamp(1rem, 4vw, 3rem); }
+  .ene h2 { font-size: clamp(2.8rem, 8vw, 7rem); font-weight: 800; font-stretch: 75%; line-height: .9; text-transform: uppercase; }
+  .ene .acc { display: flex; flex-direction: column; gap: .75rem; margin-top: 3rem; }
+  @media (min-width: 900px) { .ene .acc { flex-direction: row; height: 560px } }
+  .ene .panel { position: relative; flex: 1; min-height: 120px; overflow: hidden; border-radius: 1.25rem; cursor: pointer; transition: flex 0.7s cubic-bezier(.2,.8,.2,1), min-height .7s cubic-bezier(.2,.8,.2,1); outline: none; }
+  .ene .panel.open { flex: 4.5; min-height: 460px; }
+  .ene .panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(.6); transition: filter .6s, transform 1.2s; }
+  .ene .panel.open img { filter: grayscale(0); transform: scale(1.04); }
+  .ene .shade { position: absolute; inset: 0; background: linear-gradient(to top, #120f18f0 10%, #120f1855 60%, #120f1822); }
+  .ene .vlabel { position: absolute; left: 1.25rem; bottom: 1.25rem; font-weight: 700; font-stretch: 112%; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; transition: opacity .3s; }
+  @media (min-width: 900px) { .ene .vlabel { writing-mode: vertical-rl; transform: rotate(180deg); bottom: 1.5rem } }
+  .ene .panel.open .vlabel { opacity: 0 }
+  .ene .pbody { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(1.25rem, 3vw, 2.5rem); opacity: 0; transform: translateY(20px); transition: opacity .5s .15s, transform .6s .15s cubic-bezier(.2,.8,.2,1); max-width: 36rem; }
+  .ene .panel.open .pbody { opacity: 1; transform: none; }
+  .ene .pbody h3 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; font-stretch: 75%; text-transform: uppercase; line-height: .9; }
+  .ene .pbody p { margin-top: .75rem; opacity: .85; font-size: 1.1rem; }
+  .ene .pbody ul { margin-top: 1rem; display: grid; gap: .4rem; }
+  .ene .pbody b { color: var(--hot); margin-right: .3rem; }
+
+  /* HORIZONTAL SCROLL */
+  .ene .hs { height: calc(var(--n) * 70vh + 100vh); position: relative; }
+  .ene .hs-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; padding: 0 clamp(1rem, 4vw, 3rem); }
+  .ene .hs-title { margin-bottom: 3rem; }
+  .ene .hs-track { display: flex; gap: 1.5rem; will-change: transform; }
+  .ene .step { flex: 0 0 min(78vw, 440px); padding: 2rem; border: 1px solid #ffffff2a; border-radius: 1.5rem; background: #1c1824; position: relative; overflow: hidden; }
+  .ene .step .big { position: absolute; right: -.5rem; top: -1.5rem; font-size: 10rem; font-weight: 800; font-stretch: 62%; color: transparent; -webkit-text-stroke: 1.5px #ffffff22; line-height: 1; }
+  .ene .step .fase { color: var(--hot); text-transform: uppercase; letter-spacing: .15em; font-size: .8rem; font-weight: 600; }
+  .ene .step h3 { font-size: 2.5rem; font-weight: 800; font-stretch: 75%; text-transform: uppercase; margin-top: 5rem; }
+  .ene .step p:last-child { opacity: .8; margin-top: .5rem; font-size: 1.1rem; }
+  .ene .hs-bar { margin-top: 2.5rem; height: 3px; background: #ffffff1a; border-radius: 3px; overflow: hidden; }
+  .ene .hs-bar div { height: 100%; background: var(--hot); transform-origin: left; transform: scaleX(var(--p, 0)); }
+
+  /* CTA */
+  .ene .cta { padding: 8rem clamp(1rem, 4vw, 3rem) 6rem; }
+  .ene .cta .pre { margin: 0; max-width: 40rem; letter-spacing: .05em; text-transform: none; color: var(--fg); opacity: .75; font-stretch: 100%; }
+  .ene .cta-link { display: block; margin-top: 2rem; border-top: 1px solid #ffffff33; padding-top: 1.5rem; }
+  .ene .cta-link span:first-child { display: block; font-size: clamp(4rem, 16vw, 14rem); font-weight: 800; font-stretch: 62%; text-transform: uppercase; line-height: .85; transition: font-stretch .6s cubic-bezier(.2,.8,.2,1), color .3s; }
+  .ene .cta-link:hover span:first-child { font-stretch: 125%; color: var(--hot); }
+  .ene .cta-link span:last-child { display: block; margin-top: 1rem; font-size: 1.2rem; opacity: .7; }
+
+  .ene .up { opacity: 0; transform: translateY(40px); transition: opacity .9s, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .ene .up.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ene *, .ene *::before { animation: none !important; transition: none !important; }
+    .ene .up { opacity: 1; transform: none; }
+    .ene .hs { height: auto; } .ene .hs-sticky { position: static; height: auto; padding-block: 5rem; } .ene .hs-track { flex-wrap: wrap; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('.ene')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // lettere che reagiscono al cursore (font variabile: peso + larghezza)
+  const letters = [...root.querySelectorAll<HTMLElement>('.vf span')];
+  if (!reduce && fine) {
+    addEventListener('mousemove', (e) => {
+      for (const l of letters) {
+        const r = l.getBoundingClientRect();
+        const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+        const k = Math.max(0, 1 - d / 500);
+        l.style.setProperty('--s', 62 + k * 63 + '%');
+        l.style.setProperty('--w', String(500 + k * 400));
+      }
+    });
+  } else if (!reduce) {
+    // touch: le lettere "respirano" da sole
+    let t = 0;
+    const loop = () => {
+      t += 0.02;
+      letters.forEach((l, i) => {
+        const k = (Math.sin(t + i * 0.7) + 1) / 2;
+        l.style.setProperty('--s', 62 + k * 63 + '%');
+        l.style.setProperty('--w', String(500 + k * 400));
+      });
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  // faro sulla foto
+  const spot = root.querySelector<HTMLElement>('.spot')!;
+  spot.addEventListener('mousemove', (e) => {
+    const r = spot.getBoundingClientRect();
+    spot.style.setProperty('--x', ((e.clientX - r.left) / r.width) * 100 + '%');
+    spot.style.setProperty('--y', ((e.clientY - r.top) / r.height) * 100 + '%');
+  });
+
+  // fisarmonica: hover su desktop, tap su mobile
+  const panels = [...root.querySelectorAll<HTMLElement>('.panel')];
+  const open = (p: HTMLElement) => panels.forEach((x) => x.classList.toggle('open', x === p));
+  panels.forEach((p) => {
+    if (fine) p.addEventListener('mouseenter', () => open(p));
+    p.addEventListener('click', () => open(p));
+    p.addEventListener('focus', () => open(p));
+  });
+
+  // reveal + contatore
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    const el = e.target as HTMLElement;
+    if (el.dataset.count) {
+      const end = +el.dataset.count, t0 = performance.now();
+      const step = (t: number) => { const k = Math.min(1, (t - t0) / 1200); el.textContent = String(Math.round(end * (1 - (1 - k) ** 3))); if (k < 1) requestAnimationFrame(step); };
+      reduce ? (el.textContent = String(end)) : requestAnimationFrame(step);
+    }
+    io.unobserve(e.target);
+  }), { threshold: 0.3 });
+  root.querySelectorAll('.up, [data-count]').forEach((el) => io.observe(el));
+
+  // scroll orizzontale
+  const hs = root.querySelector<HTMLElement>('.hs')!;
+  const track = root.querySelector<HTMLElement>('.hs-track')!;
+  const bar = root.querySelector<HTMLElement>('.hs-bar div')!;
+  const onScroll = () => {
+    if (reduce) return;
+    const r = hs.getBoundingClientRect();
+    const total = hs.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / total));
+    const max = track.scrollWidth - track.parentElement!.clientWidth + 48;
+    track.style.transform = `translateX(${-p * Math.max(0, max)}px)`;
+    bar.style.setProperty('--p', String(p));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  onScroll();
+</script>

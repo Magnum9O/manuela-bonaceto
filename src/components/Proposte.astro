@@ -1,0 +1,27 @@
+---
+// Switch flottante per confrontare le proposte di design. Da rimuovere quando se ne sceglie una.
+interface Props { attiva: 'a' | 'b' }
+const { attiva } = Astro.props;
+const voci = [
+  { id: 'a', href: '/a', t: 'A · Onda' },
+  { id: 'b', href: '/b', t: 'B · Editoriale' },
+];
+---
+
+<nav class="proposte" aria-label="Proposte di design">
+  <span>Proposta</span>
+  {voci.map((v) => <a href={v.href} aria-current={v.id === attiva ? 'page' : undefined}>{v.t}</a>)}
+</nav>
+
+<style>
+  .proposte {
+    position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); z-index: 100;
+    display: flex; align-items: center; gap: .25rem; padding: .3rem; border-radius: 999px;
+    background: #1a1622e6; color: #fff; font: 600 .8rem/1 'DM Sans Variable', system-ui, sans-serif;
+    box-shadow: 0 10px 30px #0005; backdrop-filter: blur(8px); white-space: nowrap;
+  }
+  .proposte span { padding: 0 .6rem 0 .8rem; opacity: .6; text-transform: uppercase; letter-spacing: .12em; font-size: .65rem; }
+  .proposte a { padding: .55rem .9rem; border-radius: 999px; transition: background .2s; }
+  .proposte a:hover { background: #ffffff1f; }
+  .proposte a[aria-current='page'] { background: #c2577f; }
+</style>

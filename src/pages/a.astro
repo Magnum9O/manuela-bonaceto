@@ -1,0 +1,277 @@
+---
+// MOCK A — «Onda» (kyma = onda in greco). Onde animate, foto a blob, marquee, parole che si accendono allo scroll, card 3D.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Proposte from '../components/Proposte.astro';
+import { site, link } from '../data/site';
+import chiSono from '../assets/chi-sono.jpg';
+import forza from '../assets/forza.jpg';
+import interval from '../assets/interval.jpg';
+import coach from '../assets/coach.jpg';
+import gravidanza from '../assets/gravidanza.jpg';
+
+const fotoPilastri = [forza, interval, coach];
+const parole = site.mantra.testo.split(' ');
+const marquee = ['Forza', 'Interval', 'Focus donna', 'Gravidanza', 'CrossFit', 'Mamma'];
+---
+
+<Base title="Manuela Bonaceto · Proposta A" noindex>
+  <div class="onda">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="mesh"></div>
+      <div class="hero-in">
+        <div>
+          <p class="kicker reveal-load" style="--d:0">{site.hero.kicker}</p>
+          <h1>
+            <span class="line"><span style="--d:1">Pronta a</span></span>
+            <span class="line"><span style="--d:2">costruire</span></span>
+            <span class="line"><span style="--d:3" class="grad">la tua forza?</span></span>
+          </h1>
+          <p class="sub reveal-load" style="--d:4">{site.hero.sottotitolo}</p>
+          <a href={link.instagram} target="_blank" rel="noopener" class="btn magnet reveal-load" style="--d:5"><span>Scrivimi · @{site.contatti.instagram}</span></a>
+        </div>
+        <div class="blob-wrap reveal-load" style="--d:2">
+          <div class="blob">
+            <Image src={chiSono} alt={site.nome} widths={[400, 600]} sizes="400px" loading="eager" />
+          </div>
+          <div class="badge"><b>100%</b><span>coach · atleta · mamma</span></div>
+        </div>
+      </div>
+      <svg class="waves" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path class="w1" d="M0 80 C 240 140 480 20 720 80 C 960 140 1200 20 1440 80 C 1680 140 1920 20 2160 80 C 2400 140 2640 20 2880 80 V160 H0 Z"></path>
+        <path class="w2" d="M0 100 C 240 50 480 150 720 100 C 960 50 1200 150 1440 100 C 1680 50 1920 150 2160 100 C 2400 50 2640 150 2880 100 V160 H0 Z"></path>
+        <path class="w3" d="M0 120 C 360 90 720 150 1080 120 C 1440 90 1800 150 2160 120 C 2520 90 2880 150 3240 120 V160 H0 Z"></path>
+      </svg>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        {[0, 1].map(() => marquee.map((m) => <span>{m}<i>✦</i></span>))}
+      </div>
+    </div>
+
+    <!-- MANTRA: parole che si accendono con lo scroll -->
+    <section class="mantra">
+      <p class="label">{site.mantra.titolo}</p>
+      <p class="num" data-count="100">0%</p>
+      <p class="words">{parole.map((w) => <span>{w} </span>)}</p>
+    </section>
+
+    <!-- PILASTRI: card 3D con riflesso -->
+    <section class="pilastri">
+      <p class="label">{site.pilastri.kicker}</p>
+      <h2 class="reveal">{site.pilastri.titolo}</h2>
+      <div class="cards">
+        {
+          site.pilastri.lista.map((p, i) => (
+            <article class="tilt reveal" style={`--i:${i}`}>
+              <div class="glare" />
+              <Image src={fotoPilastri[i]} alt="" widths={[400, 600]} sizes="(min-width: 900px) 30vw, 90vw" />
+              <div class="card-txt">
+                <span class="n">0{i + 1}</span>
+                <h3>{p.nome}</h3>
+                <p>{p.breve}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- GRAVIDANZA -->
+    <section class="grav">
+      <div class="grav-img reveal">
+        <Image src={gravidanza} alt="" widths={[400, 640]} sizes="(min-width: 900px) 45vw, 90vw" />
+      </div>
+      <div class="reveal">
+        <h2>{site.gravidanza.titolo}</h2>
+        <p>{site.gravidanza.testo}</p>
+        <ul>{site.gravidanza.punti.map((p) => <li><b>{p.etichetta}</b> {p.testo}</li>)}</ul>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <svg class="waves top" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+        <path class="w1" d="M0 80 C 240 140 480 20 720 80 C 960 140 1200 20 1440 80 C 1680 140 1920 20 2160 80 C 2400 140 2640 20 2880 80 V0 H0 Z"></path>
+      </svg>
+      <h2 class="reveal">{site.contatti.titolo}</h2>
+      <a href={link.instagram} target="_blank" rel="noopener" class="btn magnet big"><span>Iniziamo insieme →</span></a>
+    </section>
+  </div>
+  <Proposte attiva="a" />
+</Base>
+
+<style is:global>
+  .onda {
+    --plum: #2a2140; --rose: #c2577f; --lav: #efedf8; --blush: #fcf0f2; --mint: #eaf5ef;
+    background: #fffdfb; color: #24202e; overflow-x: clip;
+  }
+  .onda .label { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; font-weight: 600; color: var(--rose); }
+
+  /* HERO */
+  .onda .hero { position: relative; min-height: 100svh; background: var(--plum); color: #fff; overflow: hidden; display: grid; align-items: center; }
+  .onda .mesh { position: absolute; inset: -20%; filter: blur(60px); opacity: .9;
+    background:
+      radial-gradient(circle at 20% 30%, #c2577f88 0 18%, transparent 40%),
+      radial-gradient(circle at 80% 20%, #6b5bb088 0 15%, transparent 38%),
+      radial-gradient(circle at 60% 80%, #e9b44c55 0 12%, transparent 35%);
+    animation: mesh 18s ease-in-out infinite alternate; }
+  @keyframes mesh { 0% { transform: translate(0,0) rotate(0) } 50% { transform: translate(5%,-4%) rotate(8deg) } 100% { transform: translate(-4%,5%) rotate(-6deg) } }
+  .onda .hero-in { position: relative; z-index: 1; max-width: 72rem; margin: 0 auto; padding: 7rem 1rem 9rem; display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .onda .hero-in { grid-template-columns: 1.25fr 1fr; padding-inline: 1.5rem; } }
+  .onda .kicker { font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: var(--rose); font-weight: 600; }
+  .onda h1 { font-weight: 800; font-size: clamp(3rem, 8vw, 6.5rem); line-height: .98; letter-spacing: -.03em; margin-top: 1.25rem; }
+  .onda h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+  .onda h1 .line > span { display: inline-block; transform: translateY(110%); animation: up .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--d) * .12s + .1s); }
+  .onda .grad { background: linear-gradient(90deg, #ff9bbd, #c2577f, #b8a9ff, #ff9bbd); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: up .9s cubic-bezier(.2,.8,.2,1) forwards, shine 6s linear infinite !important; animation-delay: .46s, 0s !important; }
+  @keyframes shine { to { background-position: 300% 0 } }
+  @keyframes up { to { transform: translateY(0) } }
+  .onda .reveal-load { opacity: 0; transform: translateY(20px); animation: fade .9s ease forwards; animation-delay: calc(var(--d) * .12s + .2s); }
+  @keyframes fade { to { opacity: 1; transform: none } }
+  .onda .sub { margin-top: 1.5rem; max-width: 32rem; font-size: 1.15rem; color: #ffffffbb; }
+
+  .onda .btn { display: inline-block; margin-top: 2.25rem; padding: 1rem 1.6rem; border-radius: 999px; background: var(--rose); color: #fff; font-weight: 700; transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s; will-change: transform; }
+  .onda .btn span { display: inline-block; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .onda .btn:hover { background: #a63f67; }
+  .onda .btn.big { font-size: 1.25rem; padding: 1.25rem 2.2rem; }
+
+  .onda .blob-wrap { position: relative; justify-self: center; width: min(380px, 85vw); }
+  .onda .blob { aspect-ratio: 1; overflow: hidden; animation: morph 10s ease-in-out infinite; box-shadow: 0 30px 80px #0006; border: 3px solid #ffffff22; }
+  .onda .blob img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); }
+  @keyframes morph {
+    0%,100% { border-radius: 58% 42% 38% 62% / 45% 55% 45% 55%; }
+    33% { border-radius: 40% 60% 60% 40% / 60% 35% 65% 40%; }
+    66% { border-radius: 65% 35% 45% 55% / 40% 60% 40% 60%; }
+  }
+  .onda .badge { position: absolute; left: -1rem; bottom: 1rem; background: #fff; color: #24202e; border-radius: 1rem; padding: .7rem 1rem; box-shadow: 0 10px 30px #0004; display: grid; animation: bob 4s ease-in-out infinite; }
+  .onda .badge b { font-size: 1.6rem; color: var(--rose); line-height: 1; }
+  .onda .badge span { font-size: .75rem; color: #24202e99; }
+  @keyframes bob { 50% { transform: translateY(-10px) rotate(-2deg) } }
+
+  .onda .waves { position: absolute; left: 0; bottom: -1px; width: 100%; height: 120px; }
+  .onda .waves path { animation: wave 14s linear infinite; }
+  .onda .waves .w1 { fill: #c2577f55; }
+  .onda .waves .w2 { fill: #6b5bb066; animation-duration: 10s; animation-direction: reverse; }
+  .onda .waves .w3 { fill: #fffdfb; animation-duration: 18s; }
+  @keyframes wave { to { transform: translateX(-1440px) } }
+
+  /* MARQUEE */
+  .onda .marquee { background: var(--rose); color: #fff; overflow: hidden; padding: 1.1rem 0; transform: rotate(-2deg); margin: -1rem -2rem 0; position: relative; z-index: 2; }
+  .onda .track { display: flex; width: max-content; animation: marq 22s linear infinite; }
+  .onda .track span { font-weight: 800; font-size: clamp(1.4rem, 3vw, 2.2rem); text-transform: uppercase; letter-spacing: -.01em; padding-right: 1.5rem; white-space: nowrap; }
+  .onda .track i { font-style: normal; padding-left: 1.5rem; opacity: .6; }
+  @keyframes marq { to { transform: translateX(-50%) } }
+
+  /* MANTRA */
+  .onda .mantra { max-width: 56rem; margin: 0 auto; padding: 8rem 1rem; text-align: center; }
+  .onda .num { font-size: clamp(5rem, 16vw, 11rem); font-weight: 800; line-height: 1; letter-spacing: -.05em; color: var(--rose); margin-top: .5rem; font-variant-numeric: tabular-nums; }
+  .onda .words { font-size: clamp(1.6rem, 4vw, 2.75rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; margin-top: 1.5rem; }
+  .onda .words span { opacity: .15; transition: opacity .3s; }
+  @supports (animation-timeline: view()) {
+    .onda .words span { animation: lit linear both; animation-timeline: view(); animation-range: cover 25% cover 45%; }
+    .onda .words span:nth-child(2) { animation-range: cover 27% cover 47% } .onda .words span:nth-child(3) { animation-range: cover 29% cover 49% }
+    .onda .words span:nth-child(4) { animation-range: cover 31% cover 51% } .onda .words span:nth-child(5) { animation-range: cover 33% cover 53% }
+    .onda .words span:nth-child(6) { animation-range: cover 35% cover 55% } .onda .words span:nth-child(7) { animation-range: cover 37% cover 57% }
+    .onda .words span:nth-child(8) { animation-range: cover 39% cover 59% } .onda .words span:nth-child(9) { animation-range: cover 41% cover 61% }
+    .onda .words span:nth-child(10) { animation-range: cover 43% cover 63% } .onda .words span:nth-child(11) { animation-range: cover 45% cover 65% }
+    .onda .words span:nth-child(12) { animation-range: cover 47% cover 67% } .onda .words span:nth-child(13) { animation-range: cover 49% cover 69% }
+    .onda .words span:nth-child(14) { animation-range: cover 51% cover 71% } .onda .words span:nth-child(15) { animation-range: cover 53% cover 73% }
+    .onda .words span:nth-child(16) { animation-range: cover 55% cover 75% }
+  }
+  @supports not (animation-timeline: view()) { .onda .words.in span { opacity: 1 } }
+  @keyframes lit { to { opacity: 1 } }
+
+  /* PILASTRI */
+  .onda .pilastri { background: var(--lav); padding: 7rem max(1rem, calc((100% - 72rem) / 2)); }
+  .onda .pilastri h2, .onda .grav h2, .onda .cta h2 { font-size: clamp(2.2rem, 5vw, 3.75rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.02; margin-top: .75rem; max-width: 40rem; }
+  .onda .cards { display: grid; gap: 1.5rem; margin-top: 3.5rem; perspective: 1000px; }
+  @media (min-width: 900px) { .onda .cards { grid-template-columns: repeat(3, 1fr); } }
+  .onda .tilt { position: relative; border-radius: 1.75rem; overflow: hidden; background: #fff; transform-style: preserve-3d; transition: transform .15s ease-out, box-shadow .3s; box-shadow: 0 10px 30px #2a214014; transition-delay: calc(var(--i) * .08s); }
+  .onda .tilt:hover { box-shadow: 0 30px 60px #2a214033; }
+  .onda .tilt img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .onda .card-txt { padding: 1.5rem; transform: translateZ(40px); }
+  .onda .card-txt .n { font-weight: 800; color: var(--rose); }
+  .onda .card-txt h3 { font-size: 1.4rem; font-weight: 800; margin-top: .25rem; }
+  .onda .card-txt p { color: #24202eaa; margin-top: .25rem; }
+  .onda .glare { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), #ffffff66, transparent 45%); opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light; }
+  .onda .tilt:hover .glare { opacity: 1; }
+
+  /* GRAVIDANZA */
+  .onda .grav { max-width: 72rem; margin: 0 auto; padding: 7rem 1rem; display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 900px) { .onda .grav { grid-template-columns: 1fr 1fr; padding-inline: 1.5rem; } }
+  .onda .grav-img { border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%; overflow: hidden; animation: morph 14s ease-in-out infinite; }
+  .onda .grav-img img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+  .onda .grav p { font-size: 1.15rem; margin-top: 1.25rem; color: #24202ecc; }
+  .onda .grav ul { margin-top: 1.25rem; display: grid; gap: .6rem; }
+  .onda .grav li { padding: .9rem 1.1rem; border-radius: 1rem; background: var(--mint); }
+  .onda .grav li b { color: #2f7d5b; margin-right: .3rem; }
+
+  /* CTA */
+  .onda .cta { position: relative; background: var(--plum); color: #fff; text-align: center; padding: 11rem 1rem 8rem; }
+  .onda .cta h2 { margin-inline: auto; }
+  .onda .waves.top { top: -1px; bottom: auto; transform: scaleY(-1); }
+  .onda .waves.top path { fill: #fffdfb; }
+
+  /* reveal on scroll */
+  .onda .reveal { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
+  .onda .reveal.in { opacity: 1; transform: none; }
+  .onda .tilt.reveal.in { transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .onda *, .onda *::before { animation: none !important; transition: none !important; }
+    .onda h1 .line > span, .onda .reveal, .onda .reveal-load { transform: none; opacity: 1; }
+    .onda .words span { opacity: 1; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector('.onda')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // reveal + contatore
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      e.target.classList.add('in');
+      const el = e.target as HTMLElement;
+      if (el.dataset.count) {
+        const end = +el.dataset.count, t0 = performance.now();
+        const step = (t: number) => {
+          const k = Math.min(1, (t - t0) / 1400);
+          el.textContent = Math.round(end * (1 - Math.pow(1 - k, 3))) + '%';
+          if (k < 1) requestAnimationFrame(step);
+        };
+        reduce ? (el.textContent = end + '%') : requestAnimationFrame(step);
+      }
+      io.unobserve(e.target);
+    }
+  }, { threshold: 0.2 });
+  root.querySelectorAll('.reveal, [data-count], .words').forEach((el) => io.observe(el));
+
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    // card 3D
+    root.querySelectorAll<HTMLElement>('.tilt').forEach((card) => {
+      card.addEventListener('mousemove', (ev) => {
+        const r = card.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        card.style.transform = `rotateY(${(x - 0.5) * 14}deg) rotateX(${(0.5 - y) * 14}deg)`;
+        card.style.setProperty('--gx', x * 100 + '%');
+        card.style.setProperty('--gy', y * 100 + '%');
+      });
+      card.addEventListener('mouseleave', () => (card.style.transform = ''));
+    });
+    // pulsanti magnetici
+    root.querySelectorAll<HTMLElement>('.magnet').forEach((b) => {
+      b.addEventListener('mousemove', (ev) => {
+        const r = b.getBoundingClientRect();
+        const dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2);
+        b.style.transform = `translate(${dx * 0.3}px, ${dy * 0.4}px)`;
+        (b.firstElementChild as HTMLElement).style.transform = `translate(${dx * 0.15}px, ${dy * 0.2}px)`;
+      });
+      b.addEventListener('mouseleave', () => { b.style.transform = ''; (b.firstElementChild as HTMLElement).style.transform = ''; });
+    });
+  }
+</script>
