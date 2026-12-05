@@ -248,7 +248,8 @@ const ext = { target: '_blank', rel: 'noopener' };
         <h2 class="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">{site.contatti.titolo}</h2>
         <p class="mt-5 text-lg text-white/75">{site.contatti.testo}</p>
         <div class="mt-10 flex flex-wrap justify-center gap-3">
-          <a href={link.instagram} {...ext} class="rounded-full bg-rose px-7 py-3.5 font-semibold transition hover:bg-rose-dark">Scrivici per info · @{site.contatti.instagram}</a>
+          <a href={link.instagram} {...ext} class="rounded-full bg-rose px-7 py-3.5 font-semibold transition hover:bg-rose-dark">Scrivimi · @{site.contatti.instagram}</a>
+          {link.instagramBrand && <a href={link.instagramBrand} {...ext} class="rounded-full border border-white/30 px-7 py-3.5 font-semibold transition hover:border-white">{site.brand} · @{site.contatti.instagramBrand}</a>}
           {link.whatsapp && <a href={link.whatsapp} {...ext} class="rounded-full border border-white/30 px-7 py-3.5 font-semibold transition hover:border-white">WhatsApp</a>}
           {link.email && <a href={link.email} class="rounded-full border border-white/30 px-7 py-3.5 font-semibold transition hover:border-white">Email</a>}
         </div>

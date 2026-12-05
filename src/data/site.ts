@@ -132,8 +132,9 @@ export const site = {
 
   contatti: {
     titolo: 'Pronta a costruire la tua forza?',
-    testo: 'Scrivici in direct su Kyma Lab per informazioni e consulenze.',
-    instagram: 'kyma_lab', // username senza @
+    testo: 'Scrivimi in direct su Instagram, o passa da Kyma Lab, per informazioni e consulenze.',
+    instagram: 'manubonny_90', // IG personale di Manuela, username senza @
+    instagramBrand: 'kyma_lab', // IG di Kyma Lab — vuoto = pulsante nascosto
     whatsapp: '', // es. '393331234567' — vuoto = pulsante nascosto
     whatsappMessaggio: 'Ciao Manuela! Vorrei informazioni sui tuoi percorsi.',
     email: '', // vuoto = pulsante nascosto
@@ -145,7 +146,10 @@ export const site = {
 };
 
 export const link = {
-  instagram: `https://instagram.com/${site.contatti.instagram}`,
+  instagram: `https://www.instagram.com/${site.contatti.instagram}/`,
+  instagramBrand: site.contatti.instagramBrand
+    ? `https://www.instagram.com/${site.contatti.instagramBrand}/`
+    : '',
   whatsapp: site.contatti.whatsapp
     ? `https://wa.me/${site.contatti.whatsapp}?text=${encodeURIComponent(site.contatti.whatsappMessaggio)}`
     : '',
