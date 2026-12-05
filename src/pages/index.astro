@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
+import Proposte from '../components/Proposte.astro';
 import { site, link } from '../data/site';
 
 // Foto: i file in src/assets/ si richiamano per nome (es. foto: 'forza' → src/assets/forza.jpg).
@@ -263,4 +264,5 @@ const ext = { target: '_blank', rel: 'noopener' };
       <a href="/privacy" class="hover:text-white">Privacy</a>
     </div>
   </footer>
+  <Proposte attiva="home" />
 </Base>

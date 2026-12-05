@@ -1,8 +1,9 @@
 ---
 // Switch flottante per confrontare le proposte di design. Da rimuovere quando se ne sceglie una.
-interface Props { attiva: 'a' | 'b' }
+interface Props { attiva: 'home' | 'a' | 'b' }
 const { attiva } = Astro.props;
 const voci = [
+  { id: 'home', href: '/', t: 'Attuale' },
   { id: 'a', href: '/a', t: 'A · Onda' },
   { id: 'b', href: '/b', t: 'B · Editoriale' },
 ];
