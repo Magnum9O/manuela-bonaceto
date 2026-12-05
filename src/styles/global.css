@@ -1,17 +1,25 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/inter';
-@import '@fontsource/anton';
+@import '@fontsource-variable/dm-sans';
 
+/* Palette presa dalla presentazione Kyma Lab */
 @theme {
-  --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --font-display: 'Anton', 'Impact', sans-serif;
+  --font-sans: 'DM Sans Variable', system-ui, sans-serif;
 
-  --color-ink: #141414;
-  --color-ink-soft: #2a2a2a;
-  --color-paper: #f5f1ea;
-  --color-sand: #e8e0d3;
-  --color-accent: #ff5a1f;
-  --color-accent-dark: #d9440f;
+  --color-plum: #2a2140; /* blocco scuro "Pronta a costruire la tua forza?" */
+  --color-plum-soft: #3a2f55;
+  --color-ink: #24202e;
+  --color-rose: #c2577f; /* accento principale (100%, etichette) */
+  --color-rose-dark: #a63f67;
+  --color-mint: #2f7d5b; /* etichette verdi */
+  --color-violet: #6b5bb0; /* etichette viola */
+
+  --color-lavender: #efedf8;
+  --color-blush: #fcf0f2;
+  --color-mintbg: #eaf5ef;
+  --color-cream: #faf6ea;
+  --color-pinkcard: #f9e3ea;
+  --color-yellowcard: #fbf0d8;
+  --color-mintcard: #dff1e8;
 }
 
 html {
@@ -19,13 +27,6 @@ html {
 }
 
 body {
-  background: var(--color-paper);
+  background: #fffdfb;
   color: var(--color-ink);
-}
-
-.display {
-  font-family: var(--font-display);
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
-  line-height: 0.95;
 }

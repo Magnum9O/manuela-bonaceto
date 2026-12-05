@@ -13,9 +13,13 @@ npm run build    # genera dist/
 | Cosa vuoi cambiare | Dove |
 |---|---|
 | Testi, servizi, prezzi, testimonianze, contatti, IG, WhatsApp | `src/data/site.ts` |
-| Foto principale | `src/assets/hero.jpg` (o .png/.webp) |
-| Foto "Chi sono" | `src/assets/chi-sono.jpg` |
-| Galleria | file in `src/assets/galleria/` (ordine alfabetico: `01-...`, `02-...`) |
+| Foto hero (Manuela) | `src/assets/chi-sono.jpg` |
+| Foto dei pilastri / gravidanza | `src/assets/<nome>.jpg`, richiamate da `foto: '<nome>'` in `site.ts` |
+| Galleria (nascosta se vuota) | file in `src/assets/galleria/` (ordine alfabetico: `01-...`, `02-...`) |
+| Testimonianze (nascoste se vuote) | `testimonianze` in `site.ts` |
+
+Le foto attuali sono ritagliate dagli screenshot della presentazione Kyma Lab (bassa risoluzione):
+appena arrivano gli originali, basta sovrascrivere i file con lo stesso nome.
 | Colori e font | `src/styles/global.css` (blocco `@theme`) |
 | Layout delle sezioni | `src/pages/index.astro` |
 

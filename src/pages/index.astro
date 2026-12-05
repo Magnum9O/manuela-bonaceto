@@ -4,45 +4,44 @@ import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import { site, link } from '../data/site';
 
-// Foto: basta mettere i file nelle cartelle, il sito li prende da solo.
-//  - src/assets/hero.(jpg|png|webp)      → foto principale
-//  - src/assets/chi-sono.(jpg|png|webp)  → foto sezione "Chi sono"
-//  - src/assets/galleria/*               → galleria (ordine alfabetico)
+// Foto: i file in src/assets/ si richiamano per nome (es. foto: 'forza' → src/assets/forza.jpg).
+// La galleria prende tutto quello che c'è in src/assets/galleria/ (ordine alfabetico); vuota = nascosta.
 type Img = { default: ImageMetadata };
 const singole = import.meta.glob<Img>('../assets/*.{jpg,jpeg,png,webp}', { eager: true });
-const trova = (nome: string) =>
+const foto = (nome: string) =>
   Object.entries(singole).find(([p]) => p.split('/').pop()!.startsWith(nome + '.'))?.[1].default;
-const hero = trova('hero');
-const chiSonoFoto = trova('chi-sono');
 const galleria = Object.entries(
   import.meta.glob<Img>('../assets/galleria/*.{jpg,jpeg,png,webp}', { eager: true }),
 )
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, m]) => m.default);
 
+// colori delle etichette, a rotazione come nelle slide
+const toni = ['text-mint', 'text-rose', 'text-violet'];
+const cardBg = ['bg-pinkcard', 'bg-yellowcard', 'bg-mintcard'];
+const tappeColori = ['bg-rose', 'bg-[#e9b44c]', 'bg-mint', 'bg-violet'];
+
+const chiSonoFoto = foto('chi-sono');
+const gravidanzaFoto = foto(site.gravidanza.foto);
+
 const nav = [
   ['Chi sono', '#chi-sono'],
-  ['Servizi', '#servizi'],
-  ['Galleria', '#galleria'],
+  ['Percorsi', '#percorsi'],
+  ['Gravidanza', '#gravidanza'],
   ['Contatti', '#contatti'],
 ];
+const ext = { target: '_blank', rel: 'noopener' };
 ---
 
 <Base>
   <!-- NAV -->
-  <header class="fixed inset-x-0 top-0 z-50 bg-ink/85 text-paper backdrop-blur">
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-ink/5 bg-white/80 backdrop-blur">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-      <a href="#top" class="display text-xl tracking-wide">{site.nome}</a>
-      <nav class="hidden gap-6 text-sm md:flex">
-        {nav.map(([t, h]) => <a href={h} class="opacity-80 transition hover:opacity-100">{t}</a>)}
+      <a href="#top" class="font-bold tracking-tight">{site.nome}</a>
+      <nav class="hidden gap-7 text-sm text-ink/70 md:flex">
+        {nav.map(([t, h]) => <a href={h} class="transition hover:text-rose">{t}</a>)}
       </nav>
-      <a
-        href={link.instagram}
-        target="_blank"
-        rel="noopener"
-        aria-label="Instagram"
-        class="rounded-full border border-paper/30 p-2 transition hover:border-accent hover:text-accent"
-      >
+      <a href={link.instagram} {...ext} aria-label="Instagram" class="rounded-full p-2 text-ink/70 transition hover:bg-blush hover:text-rose">
         <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor"></circle></svg>
       </a>
     </div>
@@ -50,129 +49,217 @@ const nav = [
 
   <main id="top">
     <!-- HERO -->
-    <section class="relative flex min-h-[100svh] items-end overflow-hidden bg-ink text-paper">
-      {
-        hero ? (
-          <Image src={hero} alt={site.nome} widths={[640, 1024, 1600]} sizes="100vw" class="absolute inset-0 h-full w-full object-cover opacity-60" loading="eager" />
-        ) : (
-          <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,#ff5a1f55,transparent_60%),linear-gradient(160deg,#2a2a2a,#141414)]" />
-        )
-      }
-      <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-transparent"></div>
-      <div class="relative mx-auto w-full max-w-6xl px-4 pb-16 pt-32 sm:px-6 sm:pb-24">
-        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-accent">{site.ruolo} · {site.citta}</p>
-        <h1 class="display whitespace-pre-line text-5xl sm:text-7xl lg:text-8xl">{site.hero.titolo}</h1>
-        <p class="mt-6 max-w-xl text-lg text-paper/80">{site.hero.sottotitolo}</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <a href={link.whatsapp} target="_blank" rel="noopener" class="rounded-full bg-accent px-6 py-3 font-semibold text-ink transition hover:bg-accent-dark hover:text-paper">
-            {site.hero.cta}
-          </a>
-          <a href={link.instagram} target="_blank" rel="noopener" class="rounded-full border border-paper/40 px-6 py-3 font-semibold transition hover:border-paper">
-            @{site.contatti.instagram}
-          </a>
+    <section class="relative overflow-hidden bg-plum text-white">
+      <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_80%_20%,#c2577f40,transparent_55%),radial-gradient(ellipse_at_10%_90%,#6b5bb040,transparent_50%)]"></div>
+      <div class="relative mx-auto grid min-h-[100svh] max-w-6xl items-center gap-10 px-4 pb-16 pt-28 sm:px-6 md:grid-cols-[1.2fr_1fr]">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.25em] text-rose">{site.hero.kicker}</p>
+          <h1 class="mt-5 whitespace-pre-line text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">{site.hero.titolo}</h1>
+          <p class="mt-6 max-w-lg text-lg text-white/75">{site.hero.sottotitolo}</p>
+          <div class="mt-9 flex flex-wrap gap-3">
+            <a href={link.instagram} {...ext} class="rounded-full bg-rose px-6 py-3 font-semibold text-white transition hover:bg-rose-dark">
+              {site.hero.cta} · @{site.contatti.instagram}
+            </a>
+            {link.whatsapp && <a href={link.whatsapp} {...ext} class="rounded-full border border-white/30 px-6 py-3 font-semibold transition hover:border-white">WhatsApp</a>}
+          </div>
         </div>
+        {
+          chiSonoFoto && (
+            <div class="relative mx-auto w-full max-w-sm">
+              <div class="absolute -inset-3 rotate-3 rounded-[2rem] bg-rose/30" />
+              <Image src={chiSonoFoto} alt={`${site.nome} in gara`} widths={[400, 600]} sizes="(min-width: 768px) 380px, 90vw" class="relative aspect-square w-full rounded-[1.75rem] object-cover shadow-2xl" loading="eager" />
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    <!-- MANTRA -->
+    <section class="bg-blush py-20 text-center sm:py-24">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <p class="text-sm font-semibold uppercase tracking-[0.2em] text-ink/50">{site.mantra.titolo}</p>
+        <p class="mt-4 text-7xl font-bold text-rose sm:text-8xl">{site.mantra.numero}</p>
+        <p class="mt-4 text-xl font-medium sm:text-2xl">{site.mantra.testo}</p>
       </div>
     </section>
 
     <!-- CHI SONO -->
-    <section id="chi-sono" class="scroll-mt-16 py-20 sm:py-28">
+    <section id="chi-sono" class="scroll-mt-16 bg-mintbg py-20 sm:py-28">
       <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-2">
-        <div class="aspect-[4/5] overflow-hidden rounded-3xl bg-sand">
-          {
-            chiSonoFoto ? (
-              <Image src={chiSonoFoto} alt={site.nome} widths={[480, 800]} sizes="(min-width: 768px) 50vw, 100vw" class="h-full w-full object-cover" />
-            ) : (
-              <div class="display flex h-full items-center justify-center text-8xl text-ink/15">MB</div>
-            )
-          }
-        </div>
         <div>
-          <h2 class="display text-5xl sm:text-6xl">{site.chiSono.titolo}</h2>
-          {site.chiSono.testo.map((p) => <p class="mt-5 text-lg leading-relaxed text-ink/80">{p}</p>)}
-          <ul class="mt-8 flex flex-wrap gap-2">
-            {site.chiSono.certificazioni.map((c) => <li class="rounded-full bg-ink px-4 py-1.5 text-sm text-paper">{c}</li>)}
+          <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">{site.chiSono.titolo}</h2>
+          <p class="mt-6 text-lg leading-relaxed text-ink/80">{site.chiSono.intro}</p>
+          <ul class="mt-6 space-y-2">
+            {site.chiSono.punti.map((p, i) => <li><span class={`font-semibold ${toni[i % 3]}`}>{p.etichetta}:</span> {p.testo}</li>)}
           </ul>
         </div>
+        <div class="rounded-3xl bg-white p-8 shadow-sm sm:p-10">
+          <h3 class="text-2xl font-bold">{site.mamma.titolo}</h3>
+          <p class="mt-4 text-lg font-semibold">{site.mamma.lead}</p>
+          <p class="mt-3 leading-relaxed text-ink/75">{site.mamma.testo}</p>
+        </div>
       </div>
     </section>
 
-    <!-- SERVIZI -->
-    <section id="servizi" class="scroll-mt-16 bg-ink py-20 text-paper sm:py-28">
+    <!-- PILASTRI -->
+    <section id="percorsi" class="scroll-mt-16 bg-lavender py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 class="display text-5xl sm:text-6xl">Servizi</h2>
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-violet">{site.pilastri.kicker}</p>
+        <h2 class="mt-3 max-w-xl text-4xl font-bold tracking-tight sm:text-5xl">{site.pilastri.titolo}</h2>
+        <div class="mt-3 h-1 w-14 rounded bg-rose"></div>
+
+        <div class="mt-12 grid gap-4 md:grid-cols-3">
           {
-            site.servizi.map((s, i) => (
-              <article class="flex flex-col rounded-3xl border border-paper/10 bg-ink-soft p-8 transition hover:border-accent/60">
-                <span class="display text-4xl text-accent">0{i + 1}</span>
-                <h3 class="mt-4 text-xl font-semibold">{s.titolo}</h3>
-                <p class="mt-3 flex-1 text-paper/70">{s.testo}</p>
-                <p class="mt-6 font-semibold text-accent">{s.prezzo}</p>
-              </article>
+            site.pilastri.lista.map((p, i) => (
+              <a href={`#pilastro-${i}`} class={`rounded-2xl p-6 transition hover:-translate-y-1 ${cardBg[i % 3]}`}>
+                <h3 class="font-bold">{p.nome}</h3>
+                <p class="mt-1 text-sm text-ink/70">{p.breve}</p>
+              </a>
             ))
           }
         </div>
-      </div>
-    </section>
 
-    <!-- GALLERIA -->
-    <section id="galleria" class="scroll-mt-16 py-20 sm:py-28">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <div class="flex flex-wrap items-end justify-between gap-4">
-          <h2 class="display text-5xl sm:text-6xl">Galleria</h2>
-          <a href={link.instagram} target="_blank" rel="noopener" class="font-semibold text-accent-dark underline-offset-4 hover:underline">
-            Altro su Instagram →
-          </a>
-        </div>
-        <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+        <div class="mt-16 space-y-16 sm:space-y-24">
           {
-            galleria.length
-              ? galleria.map((img) => (
-                  <a href={link.instagram} target="_blank" rel="noopener" class="group aspect-square overflow-hidden rounded-2xl bg-sand">
-                    <Image src={img} alt="" widths={[400, 700]} sizes="(min-width: 768px) 33vw, 50vw" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                  </a>
-                ))
-              : Array.from({ length: 6 }).map(() => <div class="aspect-square rounded-2xl bg-sand" />)
+            site.pilastri.lista.map((p, i) => {
+              const img = foto(p.foto);
+              return (
+                <article id={`pilastro-${i}`} class="grid scroll-mt-24 items-center gap-8 md:grid-cols-2 md:gap-14">
+                  {img && (
+                    <Image src={img} alt={p.titolo} widths={[400, 640]} sizes="(min-width: 768px) 45vw, 100vw" class={`aspect-[4/3] w-full rounded-3xl object-cover shadow-sm ${i % 2 ? 'md:order-2' : ''}`} />
+                  )}
+                  <div>
+                    <h3 class="text-3xl font-bold tracking-tight">{p.titolo}</h3>
+                    {p.sottotitolo && <p class="mt-5 text-lg font-semibold">{p.sottotitolo}</p>}
+                    {p.testo && <p class="mt-2 text-ink/75">{p.testo}</p>}
+                    {p.punti.length > 0 && (
+                      <ul class="mt-4 space-y-2">
+                        {p.punti.map((x, k) => <li><span class={`font-semibold ${toni[k % 3]}`}>{x.etichetta}:</span> {x.testo}</li>)}
+                      </ul>
+                    )}
+                    {p.chiusa && <p class="mt-4 font-semibold text-rose">{p.chiusa}</p>}
+                  </div>
+                </article>
+              );
+            })
           }
         </div>
       </div>
     </section>
 
-    <!-- TESTIMONIANZE -->
-    <section class="bg-sand py-20 sm:py-28">
+    <!-- GRAVIDANZA -->
+    <section id="gravidanza" class="scroll-mt-16 bg-mintbg py-20 sm:py-28">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 md:grid-cols-2">
+        <div>
+          <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">{site.gravidanza.titolo}</h2>
+          <p class="mt-6 text-lg leading-relaxed text-ink/80">{site.gravidanza.testo}</p>
+          <ul class="mt-6 space-y-2">
+            {site.gravidanza.punti.map((p, i) => <li><span class={`font-semibold ${toni[i % 3]}`}>{p.etichetta}:</span> {p.testo}</li>)}
+          </ul>
+        </div>
+        {gravidanzaFoto && <Image src={gravidanzaFoto} alt={site.gravidanza.titolo} widths={[400, 640]} sizes="(min-width: 768px) 45vw, 100vw" class="aspect-[4/3] w-full rounded-3xl object-cover shadow-sm" />}
+      </div>
+    </section>
+
+    <!-- PROSPETTIVA -->
+    <section class="bg-cream py-20 sm:py-28">
       <div class="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 class="display text-5xl sm:text-6xl">Dicono di me</h2>
-        <div class="mt-12 grid gap-6 md:grid-cols-3">
+        <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">{site.prospettiva.titolo}</h2>
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <div class="rounded-3xl bg-lavender p-8">
+            <h3 class="text-lg font-semibold text-ink/70">{site.prospettiva.prima.titolo}</h3>
+            <ul class="mt-4 space-y-2">
+              {site.prospettiva.prima.punti.map((p) => <li><span class="font-semibold">{p.etichetta}:</span> <span class="text-ink/70">{p.testo}</span></li>)}
+            </ul>
+          </div>
+          <div class="rounded-3xl bg-pinkcard p-8">
+            <h3 class="text-lg font-semibold text-rose">{site.prospettiva.dopo.titolo}</h3>
+            <ul class="mt-4 space-y-2">
+              {site.prospettiva.dopo.punti.map((p, i) => <li><span class={`font-semibold ${['text-rose', 'text-mint', 'text-violet'][i % 3]}`}>{p.etichetta}:</span> {p.testo}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERCORSO -->
+    <section class="bg-lavender py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">{site.percorso.titolo}</h2>
+        <ol class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           {
-            site.testimonianze.map((t) => (
-              <figure class="rounded-3xl bg-paper p-8">
-                <blockquote class="text-lg leading-relaxed text-ink/80">“{t.testo}”</blockquote>
-                <figcaption class="mt-6 font-semibold">— {t.nome}</figcaption>
-              </figure>
+            site.percorso.tappe.map((t, i) => (
+              <li>
+                <div class={`h-1 rounded ${tappeColori[i]}`} />
+                <p class="mt-4 text-xs font-semibold uppercase tracking-[0.15em] text-ink/50">0{i + 1} · {t.fase}</p>
+                <h3 class="mt-1 text-xl font-bold">{t.titolo}</h3>
+                <p class="mt-1 text-ink/70">{t.testo}</p>
+              </li>
             ))
           }
-        </div>
+        </ol>
       </div>
     </section>
+
+    <!-- GALLERIA (visibile solo se src/assets/galleria/ contiene foto) -->
+    {
+      galleria.length > 0 && (
+        <section class="py-20 sm:py-28">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">Galleria</h2>
+              <a href={link.instagram} {...ext} class="font-semibold text-rose hover:underline">Altro su Instagram →</a>
+            </div>
+            <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
+              {galleria.map((img) => (
+                <a href={link.instagram} {...ext} class="group aspect-square overflow-hidden rounded-2xl">
+                  <Image src={img} alt="" widths={[400, 700]} sizes="(min-width: 768px) 33vw, 50vw" class="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                </a>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
+
+    <!-- TESTIMONIANZE (visibile solo se ce ne sono) -->
+    {
+      site.testimonianze.length > 0 && (
+        <section class="bg-blush py-20 sm:py-28">
+          <div class="mx-auto max-w-6xl px-4 sm:px-6">
+            <h2 class="text-4xl font-bold tracking-tight sm:text-5xl">Dicono di me</h2>
+            <div class="mt-12 grid gap-6 md:grid-cols-3">
+              {site.testimonianze.map((t) => (
+                <figure class="rounded-3xl bg-white p-8">
+                  <blockquote class="leading-relaxed text-ink/80">“{t.testo}”</blockquote>
+                  <figcaption class="mt-5 font-semibold">— {t.nome}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )
+    }
 
     <!-- CONTATTI -->
-    <section id="contatti" class="scroll-mt-16 bg-accent py-20 text-ink sm:py-28">
-      <div class="mx-auto max-w-6xl px-4 text-center sm:px-6">
-        <h2 class="display text-5xl sm:text-7xl">Iniziamo?</h2>
-        <p class="mx-auto mt-4 max-w-xl text-lg">Scrivimi per una prima consulenza gratuita. {site.contatti.zona}</p>
+    <section id="contatti" class="scroll-mt-16 bg-plum py-24 text-center text-white sm:py-32">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-rose">{site.brand} · Iniziamo insieme</p>
+        <h2 class="mt-4 text-4xl font-bold tracking-tight sm:text-6xl">{site.contatti.titolo}</h2>
+        <p class="mt-5 text-lg text-white/75">{site.contatti.testo}</p>
         <div class="mt-10 flex flex-wrap justify-center gap-3">
-          <a href={link.whatsapp} target="_blank" rel="noopener" class="rounded-full bg-ink px-7 py-3.5 font-semibold text-paper transition hover:bg-ink-soft">WhatsApp</a>
-          <a href={link.instagram} target="_blank" rel="noopener" class="rounded-full border-2 border-ink px-7 py-3.5 font-semibold transition hover:bg-ink hover:text-paper">Instagram</a>
-          <a href={link.email} class="rounded-full border-2 border-ink px-7 py-3.5 font-semibold transition hover:bg-ink hover:text-paper">Email</a>
+          <a href={link.instagram} {...ext} class="rounded-full bg-rose px-7 py-3.5 font-semibold transition hover:bg-rose-dark">Scrivici per info · @{site.contatti.instagram}</a>
+          {link.whatsapp && <a href={link.whatsapp} {...ext} class="rounded-full border border-white/30 px-7 py-3.5 font-semibold transition hover:border-white">WhatsApp</a>}
+          {link.email && <a href={link.email} class="rounded-full border border-white/30 px-7 py-3.5 font-semibold transition hover:border-white">Email</a>}
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-ink py-8 text-sm text-paper/60">
+  <footer class="bg-plum-soft py-8 text-sm text-white/60">
     <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-4 sm:px-6">
-      <p>© {new Date().getFullYear()} {site.nome} · P.IVA {site.legale.piva}</p>
-      <a href="/privacy" class="hover:text-paper">Privacy</a>
+      <p>© {new Date().getFullYear()} {site.nome}{site.legale.piva && ` · P.IVA ${site.legale.piva}`}</p>
+      <a href="/privacy" class="hover:text-white">Privacy</a>
     </div>
   </footer>
 </Base>
